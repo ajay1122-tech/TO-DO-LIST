@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.todo.todo_list.TodoListApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.46 s -- in com.todo.todo_list.TodoListApplicationTests

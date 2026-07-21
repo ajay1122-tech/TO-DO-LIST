@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Todo List App — manage your tasks, shorten URLs, and get admin insights in a beautiful dashboard.">
+  <title>TodoFlow — Stay Productive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="screen">
+    <div class="auth-bg">
+      <div class="auth-orb auth-orb-1"></div>
+      <div class="auth-orb auth-orb-2"></div>
+      <div class="auth-orb auth-orb-3"></div>
+    </div>
+    <div class="auth-container">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="10" fill="url(#grad1)"/>
+            <path d="M8 16.5L13 21.5L24 10.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1>TodoFlow</h1>
+        <p class="brand-subtitle">Stay organized. Stay productive.</p>
+      </div>
+
+      <div class="card auth-card">
+        <!-- Login Form -->
+        <div id="login-form">
+          <h2>Welcome back</h2>
+          <p class="form-subtitle">Sign in to your account</p>
+
+          <div class="input-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+          </div>
+
+          <div class="input-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+          </div>
+
+          <button id="login-btn" class="btn-primary" onclick="login()">
+            <span>Sign In</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="switch">No account? <a onclick="showRegister()">Create one</a></p>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="hidden">
+          <h2>Create account</h2>
+          <p class="form-subtitle">Join to manage your todos</p>
+
+          <div class="input-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" placeholder="Jane Doe" autocomplete="name">
+          </div>
+
+          <div class="input-group">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" placeholder="you@example.com" autocomplete="email">
+          </div>
+
+          <div class="input-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" placeholder="Min. 6 characters" autocomplete="new-password">
+          </div>
+
+          <div class="input-group">
+            <label for="reg-mobile">Mobile Number <span class="optional">(optional)</span></label>
+            <input type="text" id="reg-mobile" placeholder="10-digit number">
+          </div>
+
+          <button id="register-btn" class="btn-primary" onclick="register()">
+            <span>Create Account</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="switch">Already have an account? <a onclick="showLogin()">Sign in</a></p>
+        </div>
+
+        <p id="auth-error" class="error hidden"></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- APP SCREEN -->
+  <div id="app-screen" class="screen hidden">
+    <header>
+      <div class="header-left">
+        <div class="header-icon">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="10" fill="url(#hgrad)"/>
+            <path d="M8 16.5L13 21.5L24 10.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="hgrad" x1="0" y1="0" x2="32" y2="32">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="header-title">TodoFlow</span>
+      </div>
+      <div class="header-right">
+        <div class="user-badge" id="user-badge">
+          <div class="user-avatar" id="user-avatar">J</div>
+          <div class="user-info">
+            <span id="user-name" class="user-name-text"></span>
+            <span id="user-role-badge" class="role-badge hidden"></span>
+          </div>
+        </div>
+        <button class="btn-logout" id="logout-btn" onclick="logout()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 2H3a1 1 0 00-1 1v10a1 1 0 001 1h3M10 11l3-3-3-3M13 8H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Tab Navigation -->
+      <div class="app-tabs" role="tablist">
+        <button class="app-tab active" data-tab="todos" onclick="switchTab('todos')" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          My Todos
+        </button>
+        <button class="app-tab" data-tab="shorturl" onclick="switchTab('shorturl')" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.5 9.5a4.243 4.243 0 006 0l2-2a4.243 4.243 0 00-6-6l-1 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 6.5a4.243 4.243 0 00-6 0l-2 2a4.243 4.243 0 006 6l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Short URLs
+        </button>
+        <button class="app-tab hidden" id="admin-tab-btn" data-tab="admin" onclick="switchTab('admin')" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L9.8 5.6L14 6.2L11 9.1L11.6 13.3L8 11.4L4.4 13.3L5 9.1L2 6.2L6.2 5.6L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Admin Dashboard
+        </button>
+      </div>
+
+      <!-- TODOS TAB -->
+      <div id="todos-tab" class="tab-content">
+
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="stats-bar">
+          <div class="stat-chip">
+            <span class="stat-chip-value" id="stat-total">0</span>
+            <span class="stat-chip-label">Total</span>
+          </div>
+          <div class="stat-chip stat-chip-pending">
+            <span class="stat-chip-value" id="stat-pending">0</span>
+            <span class="stat-chip-label">Pending</span>
+          </div>
+          <div class="stat-chip stat-chip-done">
+            <span class="stat-chip-value" id="stat-completed">0</span>
+            <span class="stat-chip-label">Completed</span>
+          </div>
+          <div class="stat-chip stat-chip-rate">
+            <span class="stat-chip-value" id="stat-rate">0%</span>
+            <span class="stat-chip-label">Done Rate</span>
+          </div>
+          <div class="progress-pill">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Add Todo Card -->
+        <section class="card add-card">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 6v6M6 9h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Add New Todo
+          </h2>
+          <div class="add-form">
+            <div class="form-row">
+              <div class="input-group">
+                <label for="todo-title">Title</label>
+                <input type="text" id="todo-title" placeholder="What needs to be done?">
+              </div>
+              <div class="input-group">
+                <label for="todo-due">Due Date</label>
+                <input type="date" id="todo-due">
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="todo-desc">Description</label>
+              <textarea id="todo-desc" placeholder="Add some details..." rows="2"></textarea>
+            </div>
+            <button id="add-todo-btn" class="btn-primary" onclick="addTodo()">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v6M5 8h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Add Todo
+            </button>
+          </div>
+        </section>
+
+        <!-- Search & Filters -->
+        <div class="search-filter-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <input type="text" id="todo-search" placeholder="Search todos..." oninput="filterTodosBySearch()">
+          </div>
+          <div class="filters" role="tablist">
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all')" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" data-filter="pending" onclick="setFilter('pending')" role="tab" aria-selected="false">Pending</button>
+            <button class="filter-btn" data-filter="completed" onclick="setFilter('completed')" role="tab" aria-selected="false">Completed</button>
+            <button class="filter-btn" data-filter="upcoming" onclick="setFilter('upcoming')" role="tab" aria-selected="false">Upcoming</button>
+          </div>
+        </div>
+
+        <!-- Todo List -->
+        <ul id="todo-list" aria-live="polite"></ul>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon">📋</div>
+          <h3>No todos yet</h3>
+          <p>Create your first todo above to get started!</p>
+        </div>
+      </div>
+
+      <!-- SHORT URL TAB -->
+      <div id="shorturl-tab" class="tab-content hidden">
+        <section class="card add-card">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7.5 10.5a5 5 0 007.07 0l2.37-2.37a5 5 0 00-7.07-7.07l-1.18 1.18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10.5 7.5a5 5 0 00-7.07 0L1.06 9.87a5 5 0 007.07 7.07l1.18-1.18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Shorten a URL
+          </h2>
+          <div class="add-form">
+            <div class="input-group">
+              <label for="long-url">Enter a long URL</label>
+              <input type="url" id="long-url" placeholder="https://example.com/very/long/path...">
+            </div>
+            <button id="shorten-btn" class="btn-primary" onclick="createShortUrl()">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.5 9.5a4.243 4.243 0 006 0l2-2a4.243 4.243 0 00-6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Shorten URL
+            </button>
+          </div>
+        </section>
+        <div id="short-url-list" class="short-url-list" aria-live="polite"></div>
+      </div>
+
+      <!-- ADMIN DASHBOARD TAB -->
+      <div id="admin-tab" class="tab-content hidden">
+
+        <!-- Admin Stats Cards -->
+        <div class="admin-stats-grid" id="admin-stats-grid">
+          <div class="admin-stat-card admin-stat-users">
+            <div class="admin-stat-icon">👥</div>
+            <div class="admin-stat-body">
+              <div class="admin-stat-value" id="admin-stat-users">–</div>
+              <div class="admin-stat-label">Total Users</div>
+            </div>
+          </div>
+          <div class="admin-stat-card admin-stat-total">
+            <div class="admin-stat-icon">📋</div>
+            <div class="admin-stat-body">
+              <div class="admin-stat-value" id="admin-stat-todos">–</div>
+              <div class="admin-stat-label">Total Todos</div>
+            </div>
+          </div>
+          <div class="admin-stat-card admin-stat-completed">
+            <div class="admin-stat-icon">✅</div>
+            <div class="admin-stat-body">
+              <div class="admin-stat-value" id="admin-stat-completed">–</div>
+              <div class="admin-stat-label">Completed</div>
+            </div>
+          </div>
+          <div class="admin-stat-card admin-stat-pending">
+            <div class="admin-stat-icon">⏳</div>
+            <div class="admin-stat-body">
+              <div class="admin-stat-value" id="admin-stat-pending">–</div>
+              <div class="admin-stat-label">Pending</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users Table Section -->
+        <div class="card admin-users-card">
+          <div class="admin-users-header">
+            <h2>
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M12 14v-1a4 4 0 00-8 0v1M8 7a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M16 14v-1a4 4 0 00-3-3.87M13 2.13a4 4 0 010 7.74" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              All Users
+            </h2>
+            <div class="search-wrap">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <input type="text" id="admin-user-search" placeholder="Search by name or email…" oninput="filterAdminUsers()">
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="admin-users-table">
+              <thead>
+                <tr>
+                  <th>#ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Mobile</th>
+                  <th>Role</th>
+                  <th>Tasks</th>
+                  <th>Progress</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+          <div id="admin-empty" class="empty-state hidden">
+            <div class="empty-icon">👥</div>
+            <h3>No users found</h3>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- USER TODOS MODAL -->
+  <div id="user-todos-modal" class="modal-overlay hidden" onclick="closeUserTodosModal(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-user-title">User Todos</h3>
+        <button class="modal-close" onclick="closeUserTodosModal(null)">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="modal-todos-list" class="modal-todos-list"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
